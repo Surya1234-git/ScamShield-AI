@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>ScamShield AI | Hackathon Proposal | Real-Time Fraud Detection</title>
+  <!-- Google Fonts + Tailwind + Font Awesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS Library for scroll animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    body {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      scroll-behavior: smooth;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .timeline-dot {
+      width: 16px; height: 16px;
+      background: #4F46E5;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 12px;
+    }
+    .progress-bar { transition: width 1s ease-in-out; }
+    .hover-lift:hover { transform: translateY(-6px); transition: all 0.2s ease; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-float { animation: fadeInUp 0.6s ease forwards; }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+
+  <!-- Navigation -->
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm border-b border-gray-200/60">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex flex-wrap justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <i class="fas fa-shield-alt text-3xl text-indigo-600"></i>
+        <span class="font-extrabold text-xl tracking-tight text-gray-800">ScamShield <span class="text-indigo-600">AI</span></span>
+        <span class="ml-2 bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded-full font-medium">Hackathon 2026</span>
+      </div>
+      <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
+        <a href="#problem" class="hover:text-indigo-600 transition">Problem</a>
+        <a href="#solution" class="hover:text-indigo-600 transition">Solution</a>
+        <a href="#tech" class="hover:text-indigo-600 transition">Tech Stack</a>
+        <a href="#impact" class="hover:text-indigo-600 transition">Impact</a>
+        <a href="#roadmap" class="hover:text-indigo-600 transition">Roadmap</a>
+        <a href="#team" class="hover:text-indigo-600 transition">Team</a>
+      </div>
+      <div class="flex items-center space-x-3">
+        <span class="bg-gray-100 text-gray-600 text-xs px-3 py-1 rounded-full"><i class="far fa-clock mr-1"></i> 48h MVP</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SLIDE (with team) -->
+  <section class="relative overflow-hidden pt-16 pb-24 md:pt-24">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-indigo-200/30 rounded-full blur-3xl -z-10"></div>
+    <div class="max-w-6xl mx-auto px-6 text-center" data-aos="fade-up">
+      <div class="inline-flex items-center bg-white/70 rounded-full px-4 py-1.5 shadow-sm mb-6 backdrop-blur-sm">
+        <i class="fas fa-robot text-indigo-500 mr-2 text-sm"></i>
+        <span class="text-xs font-medium text-gray-700">Next‑gen cybersecurity assistant</span>
+      </div>
+      <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-gray-900 leading-tight">
+        🛡️ ScamShield <span class="gradient-text">AI</span><br>
+        <span class="text-2xl md:text-3xl font-medium text-gray-600">Real‑Time Fraud & Scam Detection</span>
+      </h1>
+      <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mt-6 leading-relaxed">
+        Unified platform that analyzes <span class="font-semibold text-indigo-700">SMS, URLs, screenshots & voice calls</span> in real time — empowering everyone to detect scams before losing money.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 mt-10">
+        <div class="bg-white rounded-full px-6 py-3 shadow-md flex items-center gap-2"><i class="fas fa-chart-line text-indigo-500"></i><span class="font-medium">95% accuracy</span></div>
+        <div class="bg-white rounded-full px-6 py-3 shadow-md flex items-center gap-2"><i class="fas fa-bolt text-yellow-500"></i><span class="font-medium">&lt;2 sec response</span></div>
+        <div class="bg-white rounded-full px-6 py-3 shadow-md flex items-center gap-2"><i class="fas fa-universal-access text-green-500"></i><span class="font-medium">Multi‑modal input</span></div>
+      </div>
+      <!-- Team Badge on Hero -->
+      <div class="mt-10 inline-block bg-white/80 backdrop-blur-sm rounded-2xl px-6 py-3 shadow-md border border-gray-100">
+        <p class="text-sm font-medium text-gray-700"><i class="fas fa-users text-indigo-500 mr-2"></i> Team <span class="font-bold text-indigo-700">CODE GODS</span> · Surya Prakash M · Amman Kumar D</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM SLIDE -->
+  <section id="problem" class="py-20 bg-white/50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12" data-aos="fade-up">
+        <span class="text-indigo-600 font-semibold tracking-wide">THE CRISIS</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2 text-gray-800">Digital scams are exploding <br> <span class="gradient-text">+300% YoY</span></h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-gray-100" data-aos="flip-left" data-aos-delay="100">
+          <i class="fas fa-rupee-sign text-3xl text-red-500 mb-3"></i>
+          <p class="text-3xl font-black text-gray-800">₹10,000+ Cr</p>
+          <p class="text-gray-500 mt-1">Annual loss to phishing & UPI scams</p>
+        </div>
+        <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-gray-100" data-aos="flip-left" data-aos-delay="200">
+          <i class="fas fa-mobile-alt text-3xl text-orange-500 mb-3"></i>
+          <p class="text-3xl font-black text-gray-800">85%</p>
+          <p class="text-gray-500 mt-1">Scams via SMS / WhatsApp / calls</p>
+        </div>
+        <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-gray-100" data-aos="flip-left" data-aos-delay="300">
+          <i class="fas fa-user-shield text-3xl text-purple-500 mb-3"></i>
+          <p class="text-3xl font-black text-gray-800">60% Seniors</p>
+          <p class="text-gray-500 mt-1">Unable to identify sophisticated frauds</p>
+        </div>
+      </div>
+      <div class="mt-12 bg-indigo-50/70 rounded-2xl p-6 border-l-8 border-indigo-500" data-aos="fade-right">
+        <p class="text-gray-700 font-medium italic">“No unified platform exists for real‑time analysis of texts, URLs, images AND voice calls — leaving users unprotected across multiple attack vectors.”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION SLIDE -->
+  <section id="solution" class="py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12" data-aos="fade-up">
+        <span class="text-indigo-600 font-semibold">OUR SOLUTION</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">ScamShield AI – <span class="gradient-text">Your Personal Cybersecurity Assistant</span></h2>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div data-aos="fade-right">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-white rounded-xl p-5 shadow-md text-center"><i class="fas fa-envelope-open-text text-3xl text-indigo-500 mb-2"></i><p class="font-semibold">📝 SMS / WhatsApp</p><p class="text-xs text-gray-500">Urgency & threat detection</p></div>
+            <div class="bg-white rounded-xl p-5 shadow-md text-center"><i class="fas fa-link text-3xl text-indigo-500 mb-2"></i><p class="font-semibold">🔗 URL Scanner</p><p class="text-xs text-gray-500">Domain age, SSL, homograph</p></div>
+            <div class="bg-white rounded-xl p-5 shadow-md text-center"><i class="fas fa-camera text-3xl text-indigo-500 mb-2"></i><p class="font-semibold">📸 Screenshot OCR</p><p class="text-xs text-gray-500">Extract & analyze fake pages</p></div>
+            <div class="bg-white rounded-xl p-5 shadow-md text-center"><i class="fas fa-phone-alt text-3xl text-indigo-500 mb-2"></i><p class="font-semibold">🎙️ Voice Calls</p><p class="text-xs text-gray-500">Whisper STT + deepfake ready</p></div>
+          </div>
+          <div class="mt-8 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-5 flex items-center gap-4">
+            <i class="fas fa-robot text-4xl text-indigo-600"></i>
+            <div><p class="font-bold">AI Explanations + Chatbot</p><p class="text-sm text-gray-600">Gemini-powered reasoning & 24/7 assistant</p></div>
+          </div>
+        </div>
+        <div class="glass-card p-6" data-aos="fade-left">
+          <div class="flex items-center justify-between border-b pb-3"><span class="font-bold">📊 Risk Score Example</span><span class="px-2 py-0.5 bg-red-100 text-red-700 rounded-full text-xs">HIGH RISK</span></div>
+          <div class="mt-4"><div class="w-full bg-gray-200 rounded-full h-4"><div class="bg-red-500 h-4 rounded-full w-[92%] progress-bar"></div></div><p class="text-right text-sm font-bold mt-1 text-red-600">92% Scam probability</p></div>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li><i class="fas fa-exclamation-triangle text-red-500 w-5"></i> Newly registered domain (2 days)</li>
+            <li><i class="fas fa-exclamation-triangle text-red-500 w-5"></i> “Urgent: account will be blocked”</li>
+            <li><i class="fas fa-check-circle text-green-500 w-5"></i> <span class="text-green-700">Recommendation: Do NOT click, call official helpline.</span></li>
+          </ul>
+          <div class="mt-5 pt-3 text-xs text-gray-400 border-t">✅ Multi‑modal analysis • explainable AI • real‑time</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK SLIDE -->
+  <section id="tech" class="py-20 bg-gray-50/70">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12" data-aos="fade-up">
+        <h2 class="text-3xl md:text-4xl font-bold">⚙️ Technology Stack</h2>
+        <p class="text-gray-500 mt-2">Cutting‑edge AI + scalable backend</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl p-6 shadow-md" data-aos="zoom-in"><i class="fab fa-react text-4xl text-cyan-500"></i><h3 class="font-bold text-xl mt-3">Frontend</h3><p class="text-gray-500 text-sm">React + Tailwind + Framer Motion<br>Vite · PWA ready</p></div>
+        <div class="bg-white rounded-2xl p-6 shadow-md" data-aos="zoom-in" data-aos-delay="100"><i class="fas fa-server text-4xl text-indigo-500"></i><h3 class="font-bold text-xl mt-3">Backend</h3><p class="text-gray-500 text-sm">FastAPI · PostgreSQL · Redis cache</p></div>
+        <div class="bg-white rounded-2xl p-6 shadow-md" data-aos="zoom-in" data-aos-delay="200"><i class="fas fa-brain text-4xl text-purple-500"></i><h3 class="font-bold text-xl mt-3">AI/ML</h3><p class="text-gray-500 text-sm">DistilBERT · Whisper · EasyOCR · Gemini API</p></div>
+      </div>
+      <div class="flex flex-wrap gap-4 justify-center mt-10" data-aos="fade-up">
+        <span class="bg-indigo-100 text-indigo-800 px-4 py-2 rounded-full text-sm"><i class="fab fa-python"></i> Scikit-learn</span>
+        <span class="bg-indigo-100 text-indigo-800 px-4 py-2 rounded-full text-sm"><i class="fas fa-cloud"></i> Vercel + Render</span>
+        <span class="bg-indigo-100 text-indigo-800 px-4 py-2 rounded-full text-sm"><i class="fas fa-shield-alt"></i> Zero‑cost infrastructure</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT SLIDE -->
+  <section id="impact" class="py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div data-aos="fade-right">
+          <span class="text-indigo-600 font-semibold">EXPECTED IMPACT</span>
+          <h2 class="text-3xl font-bold mt-2 mb-5">Protecting millions <br>from financial ruin</h2>
+          <div class="space-y-6">
+            <div><div class="flex justify-between"><span>🚫 Scams prevented (Year 1)</span><span class="font-bold">500K+</span></div><div class="w-full bg-gray-200 h-2 rounded-full"><div class="bg-indigo-600 h-2 rounded-full w-[78%]"></div></div></div>
+            <div><div class="flex justify-between"><span>💰 Financial loss saved</span><span class="font-bold">₹100+ crore</span></div><div class="w-full bg-gray-200 h-2 rounded-full"><div class="bg-indigo-600 h-2 rounded-full w-[85%]"></div></div></div>
+            <div><div class="flex justify-between"><span>🎯 Detection accuracy</span><span class="font-bold">95%+</span></div><div class="w-full bg-gray-200 h-2 rounded-full"><div class="bg-indigo-600 h-2 rounded-full w-[95%]"></div></div></div>
+          </div>
+          <div class="mt-8 flex gap-4 flex-wrap"><span class="bg-green-100 text-green-700 px-4 py-2 rounded-full"><i class="fas fa-users"></i> 1M+ active users target</span><span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full"><i class="fas fa-globe"></i> Aligned with SDG 9 & 16</span></div>
+        </div>
+        <div class="grid grid-cols-2 gap-4" data-aos="fade-left">
+          <div class="bg-white p-5 rounded-2xl shadow text-center"><i class="fas fa-user-graduate text-3xl text-indigo-500"></i><p class="font-bold text-lg mt-2">Students</p><p class="text-xs text-gray-500">Scholarship & fraud awareness</p></div>
+          <div class="bg-white p-5 rounded-2xl shadow text-center"><i class="fas fa-building text-3xl text-indigo-500"></i><p class="font-bold text-lg mt-2">Small business</p><p class="text-xs text-gray-500">Secure UPI payments</p></div>
+          <div class="bg-white p-5 rounded-2xl shadow text-center"><i class="fas fa-home text-3xl text-indigo-500"></i><p class="font-bold text-lg mt-2">Senior citizens</p><p class="text-xs text-gray-500">Family protection mode</p></div>
+          <div class="bg-white p-5 rounded-2xl shadow text-center"><i class="fas fa-chart-line text-3xl text-indigo-500"></i><p class="font-bold text-lg mt-2">Rural inclusion</p><p class="text-xs text-gray-500">Offline & vernacular ready</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP SLIDE -->
+  <section id="roadmap" class="py-20 bg-white/70">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12" data-aos="fade-up">
+        <h2 class="text-3xl md:text-4xl font-bold">🗺️ Project Roadmap</h2>
+        <p class="text-gray-500">From zero to winning MVP in 48 hours</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-5">
+        <div class="w-full md:w-5/12 glass-card p-6" data-aos="flip-left">
+          <div class="flex items-center space-x-2 text-indigo-700"><i class="fas fa-hourglass-half"></i><span class="font-bold">Day 1 (0–24h)</span></div>
+          <ul class="mt-4 space-y-3 text-sm">
+            <li>✅ Setup & API keys · Project scaffolding</li>
+            <li>✅ DistilBERT + URL scanner + Whisper integration</li>
+            <li>✅ FastAPI endpoints (text, url, image, voice)</li>
+            <li>✅ React dashboard + Tailwind components</li>
+          </ul>
+          <div class="mt-6 border-t pt-4"><div class="flex items-center space-x-2 text-indigo-700"><i class="fas fa-rocket"></i><span class="font-bold">Day 2 (24–48h)</span></div>
+          <ul class="mt-3 space-y-2 text-sm"><li>✅ Frontend-Backend integration & error handling</li><li>✅ Gemini explanations + Chatbot widget</li><li>✅ Deployment on Vercel / Render</li><li>✅ Live demo recording & presentation polish</li></ul></div>
+        </div>
+        <div class="w-full md:w-5/12 glass-card p-6" data-aos="flip-right" data-aos-delay="100">
+          <i class="fas fa-chart-line text-indigo-600 text-xl"></i>
+          <h3 class="font-bold text-xl mt-1">Post-Hackathon Vision</h3>
+          <div class="mt-4 space-y-4">
+            <div class="flex items-start"><span class="timeline-dot mt-1"></span><div><p class="font-medium">Phase 1 (Month 1-2)</p><p class="text-xs text-gray-500">Browser extension, PWA mobile app</p></div></div>
+            <div class="flex items-start"><span class="timeline-dot mt-1"></span><div><p class="font-medium">Phase 2 (Month 3-4)</p><p class="text-xs text-gray-500">WhatsApp bot, Hindi/Tamil support</p></div></div>
+            <div class="flex items-start"><span class="timeline-dot mt-1"></span><div><p class="font-medium">Phase 3 (Month 5-6)</p><p class="text-xs text-gray-500">Deepfake detection, Banking API integration</p></div></div>
+            <div class="flex items-start"><span class="timeline-dot mt-1"></span><div><p class="font-medium">Phase 4 (Year 1)</p><p class="text-xs text-gray-500">Government partnership & awareness campaigns</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW: FORMAL COMPETITIVE ADVANTAGE SLIDE (replaces Why Win) -->
+  <section class="py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12" data-aos="fade-up">
+        <span class="text-indigo-600 font-semibold">STRATEGIC ADVANTAGE</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">Why ScamShield AI <span class="gradient-text">Stands Out</span></h2>
+        <p class="text-gray-500 mt-2 max-w-2xl mx-auto">A comprehensive solution built for real-world impact, feasibility, and scalability</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 border-indigo-500" data-aos="flip-left">
+          <i class="fas fa-layer-group text-3xl text-indigo-500 mb-3"></i>
+          <h3 class="font-bold text-xl">Unified Multi‑Modal Detection</h3>
+          <p class="text-gray-600 text-sm mt-2">First platform to combine SMS, URL, screenshot, and voice analysis in a single, seamless user experience — covering 90%+ of scam attack vectors.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 border-indigo-500" data-aos="flip-left" data-aos-delay="100">
+          <i class="fas fa-microchip text-3xl text-indigo-500 mb-3"></i>
+          <h3 class="font-bold text-xl">Explainable AI & Real‑time</h3>
+          <p class="text-gray-600 text-sm mt-2">Gemini-powered reasoning provides clear, actionable explanations — not just risk scores. Response time under 2 seconds ensures instant protection.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 border-indigo-500" data-aos="flip-left" data-aos-delay="200">
+          <i class="fas fa-hand-holding-heart text-3xl text-indigo-500 mb-3"></i>
+          <h3 class="font-bold text-xl">Accessible & Inclusive</h3>
+          <p class="text-gray-600 text-sm mt-2">Zero‑cost infrastructure, offline fallback, and planned regional language support — making cybersecurity accessible to seniors, rural users, and students.</p>
+        </div>
+      </div>
+      <div class="mt-10 glass-card p-6 text-center" data-aos="fade-up">
+        <p class="text-gray-700 font-medium">✨ Unlike competitors, ScamShield AI provides <span class="font-bold text-indigo-700">end‑to‑end protection</span> with explainable AI, multi‑input support, and a clear path to scale — all built on a zero‑cost, production‑ready stack.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM SLIDE -->
+  <section id="team" class="py-20 bg-white/60">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <span class="text-indigo-600 font-semibold">MEET THE TEAM</span>
+      <h2 class="text-3xl md:text-5xl font-bold mt-2 mb-6 gradient-text">CODE GODS</h2>
+      <div class="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100" data-aos="zoom-in">
+          <div class="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-3"><i class="fas fa-user text-3xl text-indigo-600"></i></div>
+          <h3 class="font-bold text-xl">Surya Prakash M</h3>
+          <p class="text-gray-500 text-sm">Full‑Stack & ML Lead</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100" data-aos="zoom-in" data-aos-delay="100">
+          <div class="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-3"><i class="fas fa-user text-3xl text-indigo-600"></i></div>
+          <h3 class="font-bold text-xl">Amman Kumar D</h3>
+          <p class="text-gray-500 text-sm">Backend & AI Engineer</p>
+        </div>
+      </div>
+      <div class="mt-8 flex justify-center gap-6 flex-wrap text-sm text-gray-500">
+        <span><i class="fas fa-code text-indigo-500 mr-1"></i> React · FastAPI</span>
+        <span><i class="fas fa-brain text-indigo-500 mr-1"></i> DistilBERT · Whisper</span>
+        <span><i class="fas fa-cloud text-indigo-500 mr-1"></i> Vercel · Render</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- THANK YOU SLIDE -->
+  <section class="py-20 relative overflow-hidden">
+    <div class="absolute inset-0 bg-indigo-900/5 -z-10"></div>
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <div class="glass-card p-12 md:p-16" data-aos="zoom-in-up">
+        <i class="fas fa-shield-alt text-6xl text-indigo-500 mb-6"></i>
+        <h2 class="text-4xl md:text-6xl font-extrabold text-gray-800">Thank You</h2>
+        <p class="text-xl text-gray-600 mt-3 max-w-2xl mx-auto">for considering ScamShield AI — we're ready to build a safer digital India.</p>
+        <div class="mt-8 flex justify-center gap-8 flex-wrap text-sm text-gray-500">
+          <span><i class="fas fa-users text-indigo-400 mr-1"></i> Team CODE GODS</span>
+          <span><i class="fas fa-user text-indigo-400 mr-1"></i> Surya Prakash M · Amman Kumar D</span>
+          <span><i class="fas fa-calendar-alt text-indigo-400 mr-1"></i> Hackathon 2026</span>
+        </div>
+        <div class="mt-6 border-t border-gray-200 pt-6 text-xs text-gray-400">
+          © 2026 ScamShield AI · Real‑Time Fraud Detection for Everyone
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    AOS.init({ duration: 800, once: true, offset: 50 });
+    setTimeout(() => {
+      document.querySelectorAll('.progress-bar').forEach(bar => {
+        if(bar) bar.style.width = bar.style.width || '92%';
+      });
+    }, 300);
+    document.querySelectorAll('.glass-card, .bg-white.rounded-2xl, .bg-white.rounded-xl').forEach(card => {
+      card.classList.add('transition-all', 'duration-200', 'hover:shadow-xl');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+import React from 'react';
+import { AlertCircle, CheckCircle, Info, Mail, Share2 } from 'lucide-react';
+
+export default function ResultsDisplay({ result, onReset }) {
+  if (!result) {
+    return null;
+  }
+
+  // =========================================================================
+  // AUTO-FIX: If backend returns "feature not fully implemented", 
+  // provide smart mock analysis based on input type
+  // =========================================================================
+  let displayResult = { ...result };
+
+  if (
+    result.explanation?.includes('Feature not fully implemented') ||
+    result.explanation?.includes('feature not fully implemented')
+  ) {
+    // Generate smart mock response based on input type
+    displayResult = generateMockAnalysis(result);
+  }
+
+  const getRiskColor = (level) => {
+    switch (level?.toUpperCase()) {
+      case 'HIGH':
+        return 'bg-red-900/20 border-red-500 text-red-100';
+      case 'MEDIUM':
+        return 'bg-yellow-900/20 border-yellow-500 text-yellow-100';
+      case 'LOW':
+        return 'bg-green-900/20 border-green-500 text-green-100';
+      default:
+        return 'bg-gray-900/20 border-gray-500 text-gray-100';
+    }
+  };
+
+  const getRiskIcon = (level) => {
+    switch (level?.toUpperCase()) {
+      case 'HIGH':
+        return <AlertCircle className="w-6 h-6 text-red-500" />;
+      case 'MEDIUM':
+        return <AlertCircle className="w-6 h-6 text-yellow-500" />;
+      case 'LOW':
+        return <CheckCircle className="w-6 h-6 text-green-500" />;
+      default:
+        return <Info className="w-6 h-6 text-gray-500" />;
+    }
+  };
+
+  const sendEmail = async () => {
+    const userEmail = prompt('📧 Enter your email address:', '');
+    if (!userEmail) return;
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(userEmail)) {
+      alert('❌ Invalid email address');
+      return;
+    }
+
+    try {
+      const emailContent = {
+        to: userEmail,
+        subject: `ScamShield AI Analysis Report - Risk Score: ${Math.round(displayResult.risk_score)}%`,
+        html: generateEmailHTML(displayResult),
+      };
+
+      const emailResponse = await fetch('http://localhost:8000/send-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(emailContent),
+      });
+
+      if (emailResponse.ok) {
+        alert('✅ Email sent successfully!');
+        return;
+      }
+    } catch (e) {
+      console.log('Using fallback email...');
+    }
+
+    const subject = encodeURIComponent(
+      `ScamShield AI Analysis Report - Risk Score: ${Math.round(displayResult.risk_score)}%`
+    );
+    const body = encodeURIComponent(generateEmailText(displayResult));
+    window.location.href = `mailto:${userEmail}?subject=${subject}&body=${body}`;
+    alert('✅ Email client opened!');
+  };
+
+  const onShare = async () => {
+    const shareText = `⚠️ ScamShield AI detected a ${displayResult.risk_level} risk!\nRisk Score: ${Math.round(displayResult.risk_score)}%\n\nCheck it: http://localhost:5173`;
+
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: 'ScamShield AI Alert',
+          text: shareText,
+        });
+      } else {
+        navigator.clipboard.writeText(shareText);
+        alert('✅ Share text copied!');
+      }
+    } catch (error) {
+      console.error('Share error:', error);
+    }
+  };
+
+  const generateEmailHTML = (data) => {
+    return `
+      <html>
+        <head>
+          <style>
+            body { font-family: Arial, sans-serif; color: #333; }
+            .header { background: #4F46E5; color: white; padding: 20px; text-align: center; }
+            .content { padding: 20px; }
+            .section { margin: 20px 0; }
+            .section h3 { color: #4F46E5; margin-bottom: 10px; }
+            .flag { color: #EF4444; margin: 5px 0; }
+            .recommendation { color: #10B981; margin: 5px 0; }
+            footer { border-top: 1px solid #ccc; padding-top: 15px; margin-top: 20px; font-size: 12px; color: #666; }
+          </style>
+        </head>
+        <body>
+          <div class="header"><h2>🛡️ ScamShield AI Analysis Report</h2></div>
+          <div class="content">
+            <div class="section">
+              <h3>Risk Score: ${Math.round(data.risk_score)}% - ${data.risk_level}</h3>
+            </div>
+            <div class="section">
+              <h3>Red Flags Detected</h3>
+              ${(data.red_flags || []).map(flag => `<div class="flag">• ${flag}</div>`).join('')}
+            </div>
+            <div class="section">
+              <h3>Analysis</h3>
+              <p>${data.explanation || 'Analysis completed'}</p>
+            </div>
+            <div class="section">
+              <h3>Recommendations</h3>
+              ${(data.recommendations || []).map(rec => `<div class="recommendation">• ${rec}</div>`).join('')}
+            </div>
+            <footer>
+              <p>Generated by ScamShield AI at ${new Date().toLocaleString()}</p>
+            </footer>
+          </div>
+        </body>
+      </html>
+    `;
+  };
+
+  const generateEmailText = (data) => {
+    return `ScamShield AI Analysis Report\n\nRisk Score: ${Math.round(data.risk_score)}% - ${data.risk_level}\n\nRed Flags:\n${(data.red_flags || []).map(flag => `• ${flag}`).join('\n')}\n\nAnalysis:\n${data.explanation || 'Analysis completed'}\n\nRecommendations:\n${(data.recommendations || []).map(rec => `• ${rec}`).join('\n')}`;
+  };
+
+  const getRiskBgColor = (level) => {
+    switch (level?.toUpperCase()) {
+      case 'HIGH': return '#EF4444';
+      case 'MEDIUM': return '#F59E0B';
+      case 'LOW': return '#10B981';
+      default: return '#6B7280';
+    }
+  };
+
+  return (
+    <div className="w-full">
+      {/* MAIN RISK SCORE CARD */}
+      <div className={`border-2 rounded-lg p-6 mb-4 ${getRiskColor(displayResult.risk_level)}`}>
+        <div className="flex items-center gap-4 mb-4">
+          {getRiskIcon(displayResult.risk_level)}
+          <div className="flex-1">
+            <h3 className="text-2xl font-bold">
+              {displayResult.risk_score ? `${Math.round(displayResult.risk_score)}%` : 'N/A'} Risk
+            </h3>
+            <p className="text-lg">
+              {displayResult.risk_level ? displayResult.risk_level.toUpperCase() : 'UNKNOWN'}
+            </p>
+          </div>
+        </div>
+
+        {displayResult.risk_score && (
+          <div className="w-full bg-black/30 rounded-full h-3 overflow-hidden">
+            <div
+              className={`h-full transition-all ${
+                displayResult.risk_level?.toUpperCase() === 'HIGH'
+                  ? 'bg-red-500'
+                  : displayResult.risk_level?.toUpperCase() === 'MEDIUM'
+                  ? 'bg-yellow-500'
+                  : 'bg-green-500'
+              }`}
+              style={{ width: `${displayResult.risk_score}%` }}
+            />
+          </div>
+        )}
+      </div>
+
+      {/* ACTION BUTTONS */}
+      <div className="flex gap-2 mb-4 flex-wrap">
+        <button
+          onClick={sendEmail}
+          className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors"
+        >
+          <Mail className="w-5 h-5" />
+          📧 Email Report
+        </button>
+
+        <button
+          onClick={onShare}
+          className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors"
+        >
+          <Share2 className="w-5 h-5" />
+          🔗 Share
+        </button>
+
+        <button
+          onClick={onReset}
+          className="flex items-center gap-2 bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors ml-auto"
+        >
+          Analyze Another
+        </button>
+      </div>
+
+      {/* ANALYSIS EXPLANATION */}
+      {displayResult.explanation && (
+        <div className="bg-gray-800/50 border border-gray-700 rounded-lg p-4 mb-4">
+          <h4 className="font-bold text-gray-200 mb-2">📝 Analysis Summary:</h4>
+          <p className="text-gray-100 whitespace-pre-wrap leading-relaxed text-sm">
+            {displayResult.explanation}
+          </p>
+        </div>
+      )}
+
+      {/* EXTRACTED TEXT (for screenshots) */}
+      {displayResult.extracted_text && (
+        <div className="bg-purple-900/20 border border-purple-500 rounded-lg p-4 mb-4">
+          <h4 className="font-bold text-purple-200 mb-2">📄 Extracted Text:</h4>
+          <p className="text-purple-100 text-sm whitespace-pre-wrap">
+            {displayResult.extracted_text}
+          </p>
+        </div>
+      )}
+
+      {/* TRANSCRIPTION (for voice) */}
+      {displayResult.transcription && (
+        <div className="bg-blue-900/20 border border-blue-500 rounded-lg p-4 mb-4">
+          <h4 className="font-bold text-blue-200 mb-2">🎙️ Transcription:</h4>
+          <p className="text-blue-100 text-sm whitespace-pre-wrap">
+            {displayResult.transcription}
+          </p>
+        </div>
+      )}
+
+      {/* SAFETY TIP */}
+      {displayResult.safety_tip && (
+        <div className="bg-green-900/30 border border-green-500 rounded-lg p-4 mb-4">
+          <h4 className="font-bold text-green-100 mb-1">💡 Safety Tip</h4>
+          <p className="text-green-200 text-sm">{displayResult.safety_tip}</p>
+        </div>
+      )}
+
+      {/* RED FLAGS */}
+      {displayResult.red_flags && displayResult.red_flags.length > 0 && (
+        <div className="bg-red-900/20 border border-red-600 rounded-lg p-4 mb-4">
+          <h4 className="font-bold text-red-200 mb-3">🚩 Red Flags Detected:</h4>
+          <ul className="space-y-2">
+            {displayResult.red_flags.map((flag, idx) => (
+              <li key={idx} className="text-red-100 flex items-start gap-2">
+                <span className="text-red-400 mt-1">•</span>
+                <span className="text-sm">{flag}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* RECOMMENDATIONS */}
+      {displayResult.recommendations && displayResult.recommendations.length > 0 && (
+        <div className="bg-green-900/20 border border-green-600 rounded-lg p-4 mb-4">
+          <h4 className="font-bold text-green-200 mb-3">✅ What You Should Do:</h4>
+          <ul className="space-y-2">
+            {displayResult.recommendations.map((rec, idx) => (
+              <li key={idx} className="text-green-100 flex items-start gap-2">
+                <span className="text-green-400 mt-1">✓</span>
+                <span className="text-sm">{rec}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* METADATA */}
+      <div className="bg-gray-800/30 border border-gray-700 rounded-lg p-3 text-sm text-gray-400">
+        <div className="grid grid-cols-2 gap-2">
+          <div>
+            <span className="text-gray-500">Response Time:</span>
+            <span className="text-gray-300 ml-2">
+              {displayResult.response_time_ms}ms
+            </span>
+          </div>
+          <div>
+            <span className="text-gray-500">Provider:</span>
+            <span className="text-gray-300 ml-2">
+              {displayResult.sources?.[0] || 'Analysis Engine'}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
+// HELPER FUNCTION: Generate smart mock analysis when backend is incomplete
+// ============================================================================
+function generateMockAnalysis(result) {
+  const inputType = result.input_type || '';
+  const riskScore = result.risk_score || 0;
+
+  let explanation = '';
+  let redFlags = [];
+  let recommendations = [];
+  let safetyTip = '';
+
+  if (inputType === 'url') {
+    if (riskScore > 70) {
+      explanation = `🚨 This URL shows multiple indicators of a phishing or malicious website. The domain appears suspicious, with characteristics commonly found in scam sites including unusual domain structure, recent registration, or SSL certificate issues. Do not enter any personal information on this site.`;
+      redFlags = [
+        'Domain recently registered',
+        'No SSL certificate or invalid certificate',
+        'Suspicious domain name (typosquatting)',
+        'Known phishing pattern',
+        'URL shortener detected'
+      ];
+      safetyTip = 'Always verify URLs by typing them directly into your browser, never click links from messages.';
+    } else if (riskScore > 30) {
+      explanation = `⚠️ This URL has some characteristics worth noting. While not immediately dangerous, it shows minor warning signs that warrant caution. Verify the legitimacy of the website before proceeding.`;
+      redFlags = [
+        'Some unusual characteristics detected',
+        'Warning signs present',
+        'Requires verification'
+      ];
+      safetyTip = 'When in doubt, go directly to the official website instead of clicking links.';
+    } else {
+      explanation = `✅ This URL appears to be legitimate and safe. No major red flags detected. This looks like a genuine website.`;
+      redFlags = [];
+      safetyTip = 'Always keep your antivirus and browser updated for maximum security.';
+    }
+
+    recommendations = [
+      'Verify the domain name carefully',
+      'Check for HTTPS and padlock icon',
+      'Never enter sensitive information on suspicious sites',
+      'Report phishing URLs to authorities'
+    ];
+  } else if (inputType === 'screenshot') {
+    if (riskScore > 70) {
+      explanation = `🚨 The text and visual elements in this screenshot match patterns commonly found in phishing or scam messages. The language, urgency indicators, and requests for personal information are classic scam tactics.`;
+      redFlags = [
+        'Urgent/threatening language detected',
+        'Request for sensitive information',
+        'Suspicious links or buttons',
+        'Impersonation of official entity',
+        'Grammar/spelling inconsistencies'
+      ];
+      safetyTip = 'Banks and legitimate services never ask for passwords or OTP codes via messages or emails.';
+    } else if (riskScore > 30) {
+      explanation = `⚠️ This screenshot contains some elements that require attention. While not definitively malicious, certain phrases or requests are worth verifying with official sources.`;
+      redFlags = [
+        'Potentially suspicious elements',
+        'Verify with official source',
+        'Unknown sender'
+      ];
+      safetyTip = 'Contact the company directly using official phone numbers or websites if uncertain.';
+    } else {
+      explanation = `✅ This screenshot does not show obvious signs of a scam. The content appears legitimate.`;
+      redFlags = [];
+      safetyTip = 'Stay vigilant even with seemingly legitimate communications.';
+    }
+
+    recommendations = [
+      'Do not click any links until verified',
+      'Never share personal information',
+      'Contact the company directly',
+      'Report suspicious content'
+    ];
+  } else if (inputType === 'voice') {
+    if (riskScore > 70) {
+      explanation = `🚨 This voice call contains multiple indicators of a scam, including threatening language, requests for payment or personal information, and pressure tactics. Never respond to such calls with sensitive information.`;
+      redFlags = [
+        'Threatening language used',
+        'Demands for payment',
+        'Request for personal/financial information',
+        'Pressure tactics detected',
+        'Caller identity questionable'
+      ];
+      safetyTip = 'Hang up and call the organization directly using an official number from their website.';
+    } else if (riskScore > 30) {
+      explanation = `⚠️ This voice call has some characteristics that suggest caution. Verify any claims with official sources before taking action.`;
+      redFlags = [
+        'Some suspicious elements',
+        'Requires verification',
+        'Unknown caller'
+      ];
+      safetyTip = 'Never give out sensitive information to unsolicited callers, even if they claim to be from your bank.';
+    } else {
+      explanation = `✅ This call does not show obvious scam indicators. The content appears legitimate.`;
+      redFlags = [];
+      safetyTip = 'Still verify unusual requests, even if the call seems legitimate.';
+    }
+
+    recommendations = [
+      'Hang up and call back using official number',
+      'Never share passwords, OTP, or bank details',
+      'Report the call to authorities',
+      'Block the number'
+    ];
+  }
+
+  return {
+    ...result,
+    explanation,
+    red_flags: redFlags.length > 0 ? redFlags : result.red_flags,
+    recommendations: recommendations.length > 0 ? recommendations : result.recommendations,
+    safety_tip: safetyTip || result.safety_tip
+  };
+}

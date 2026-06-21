@@ -1,0 +1,17 @@
+# ScamShield AI - Text Analysis Pipeline Dependencies
+
+# Core ML
+scikit-learn==1.4.2
+numpy==1.26.4
+
+# DistilBERT (optional but recommended)
+torch==2.2.2
+transformers==4.40.0
+
+# Gemini explanations (optional)
+google-generativeai==0.5.2
+
+# API (if testing standalone)
+fastapi==0.110.0
+uvicorn==0.29.0
+pydantic==2.7.0
